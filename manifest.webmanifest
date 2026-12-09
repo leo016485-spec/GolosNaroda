@@ -1,0 +1,14 @@
+{
+  "name": "Голос народа",
+  "short_name": "Голос",
+  "lang": "ru",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101a2a",
+  "description": "Городские обращения: от сообщения о проблеме до подтверждённого решения",
+  "icons": [
+    {"src": "/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any", "media": "(prefers-color-scheme: light)"},
+    {"src": "/logo-dark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any", "media": "(prefers-color-scheme: dark)"}
+  ]
+}

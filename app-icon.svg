@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-labelledby="title">
+  <title>Голос народа</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#13263d"/>
+      <stop offset="1" stop-color="#075f64"/>
+    </linearGradient>
+    <linearGradient id="pin" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#9af1df"/>
+      <stop offset="1" stop-color="#51b9ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="42" fill="url(#bg)"/>
+  <path d="M96 30c-31 0-56 24-56 54 0 39 56 78 56 78s56-39 56-78c0-30-25-54-56-54Z" fill="url(#pin)"/>
+  <circle cx="96" cy="84" r="25" fill="#13263d"/>
+  <path d="M83 84h26M96 71v26" stroke="#9af1df" stroke-width="8" stroke-linecap="round"/>
+</svg>

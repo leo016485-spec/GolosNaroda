@@ -1,0 +1,128 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="yandex-maps-api-key" content="75a6d27e-e9a2-4f19-a112-3402595cdb20">
+<title>Голос народа — городские обращения</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#101a2a">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="shell bar">
+<div class="header-main"><p class="brand"><img id="brand-logo" src="/logo-dark.svg" alt="">Голос народа</p><form id="search" class="search" role="search"><input id="query" type="search" placeholder="Адрес или координаты" aria-label="Адрес или координаты"><button>Найти</button><button id="nearby" type="button">Моё местоположение</button></form></div>
+<div class="metrics"><div class="metric"><strong id="in-work">—</strong><span>Всего в работе</span></div><div class="metric"><strong id="late-today" class="late">—</strong><span>Просрочено сегодня</span></div></div>
+<div class="account"><button data-account="Вход и регистрация">Вход / регистрация</button><button id="notifications" type="button" hidden>Уведомления</button><button id="theme" type="button" aria-label="Цветовая тема">◐</button></div>
+</div></header>
+<main class="shell">
+<section class="panel intro" aria-labelledby="intro-title">
+<h2 id="intro-title">Как работает «Голос народа»</h2>
+<p>Сообщите о проблеме в Москве: выберите категорию, приложите фото, опишите, что вызывает беспокойство, и подтвердите место. Сначала обращение проверит модератор, затем оно появится в публичном реестре. Если для адреса подтверждены исполнитель и срок, сайт начнёт отсчёт и при просрочке подготовит черновик жалобы.</p>
+</section>
+<section aria-labelledby="registry-title">
+<div class="section-head registry-heading"><div><h1 id="registry-title">Реестр дефектов</h1><p class="muted">Карта обращений и контроль сроков</p></div><button class="primary add" id="add">Сообщить о дефекте</button></div>
+<div class="legend" aria-label="Статусы"><span class="chip pending">На проверке</span><span class="chip work">В работе</span><span class="chip late">Просрочено</span><span class="chip done">Устранено · подтверждено фото</span></div>
+<p class="status" id="search-status" role="status"></p>
+<div class="filters" aria-label="Фильтры реестра">
+<label>Район <select id="district-filter"><option value="">Все районы</option></select></label>
+<label>Проблема <select id="topic-filter"><option value="">Все проблемы</option></select></label>
+<label>Статус <select id="workflow-filter"><option value="">Все статусы</option></select></label>
+<label>Сортировка <select id="report-sort"><option value="newest">Сначала новые</option><option value="address">По адресу</option><option value="district">По району</option><option value="topic">По теме</option></select></label>
+</div>
+<div id="district-directory" class="district-directory" aria-label="Районы Москвы"></div>
+<div class="dashboard">
+<section class="panel map-panel"><div class="section-head"><h2>Карта дефектов</h2><span class="muted fine" id="map-total"></span></div>
+<div class="map-wrap"><div id="map" aria-label="Интерактивная карта дефектов"></div><aside id="detail" class="detail" hidden></aside></div>
+<p class="muted fine map-key">● Дороги &nbsp; ■ ЖКХ &nbsp; ◆ Освещение</p><p id="map-provider" class="muted fine" role="status">Для Яндекс Карт нужен ключ API. Сейчас показана резервная схема.</p></section>
+<section class="panel journal"><div class="section-head"><h2 id="log-heading">Журнал событий</h2><span class="muted fine">МСК</span></div><ol id="log"></ol></section>
+</div>
+</section>
+<section class="block" aria-labelledby="board-title">
+<div class="section-head"><h2 id="board-title">Доска ответственности</h2><span class="chip pending">Сводка по обращениям</span></div>
+<div class="panel table-wrap" id="districts"></div>
+<div class="panels">
+<section class="panel"><h3>Самые ответственные</h3><ol id="responsible"></ol></section>
+<section class="panel"><h3>Самые проблемные</h3><ol id="problematic"></ol></section>
+<section class="panel table-wrap wide"><h3>Чёрный список исполнителей</h3><div id="companies"></div></section>
+<section class="panel table-wrap wide"><h3>Надзорные ведомства</h3><div id="agencies"></div></section>
+</div>
+</section>
+</main>
+<aside id="ai-assistant" class="ai-assistant" aria-label="Помощник ИИ">
+<button id="ai-assistant-toggle" class="ai-assistant-toggle" type="button" aria-expanded="false" aria-controls="ai-assistant-panel">✦ Помощник ИИ</button>
+<div id="ai-assistant-panel" class="ai-assistant-panel" hidden>
+<div class="ai-assistant-heading"><div><p class="eyebrow">Городской помощник</p><h2>Чем помочь?</h2></div><button id="ai-assistant-close" type="button" aria-label="Закрыть помощника">×</button></div>
+<p class="muted">Я подскажу, как оформить обращение, или покажу основные возможности сайта.</p>
+<div id="ai-assistant-actions" class="actions"><button id="ai-help-start" class="primary" type="button">Помочь с проблемой</button><button id="ai-tour-start" type="button">Провести экскурсию</button></div>
+<form id="ai-help-form" class="form" hidden><label for="ai-help-problem">Коротко опишите проблему<textarea id="ai-help-problem" rows="3" maxlength="1200" minlength="5" required placeholder="Например: во дворе не работает фонарь у подъезда"></textarea></label><div class="actions"><button id="ai-help-back" type="button">Назад</button><button class="primary" type="submit">Получить подсказку</button></div></form>
+<section id="ai-tour" hidden aria-live="polite"><p id="ai-tour-progress" class="eyebrow"></p><p id="ai-tour-text"></p><div class="actions"><button id="ai-tour-close" type="button">Закончить</button><button id="ai-tour-next" class="primary" type="button">Дальше</button></div></section>
+<div id="ai-assistant-answer" class="ai-answer" hidden aria-live="polite"></div>
+<p id="ai-assistant-status" class="status" role="status"></p>
+</div>
+</aside>
+<dialog class="full" id="capture" aria-labelledby="capture-title"><div class="modal-content">
+<div class="section-head"><h2 id="capture-title">Зафиксировать дефект</h2><button id="close-capture" type="button">Закрыть</button></div>
+<form class="form" id="record">
+<label>Общая категория <select id="category" required><option value="">Выберите категорию</option><option>Яма на дороге</option><option>Протечка крыши</option><option>ЖКХ</option><option>Освещение и электричество</option><option>Коррупция</option><option>Инфраструктурный провал</option><option>Экология</option><option>Другое</option></select></label>
+<label>Что произошло <select id="problem-type" required><option value="">Сначала выберите категорию</option></select></label>
+<label>Фотографии (до 10) <input type="file" id="file" accept="image/jpeg,image/png,image/webp" multiple required></label>
+<p class="muted fine">Можно выбрать сразу несколько файлов. Каждое изображение можно отдельно просмотреть и закрыть на нём лица или номера.</p>
+<div id="photo-editor"></div>
+<label>Что именно смущает на фотографиях? <textarea id="description" rows="3" maxlength="1500" required placeholder="Например, на первой фотографии видна глубокая яма у пешеходного перехода"></textarea></label>
+<label>Адрес или ориентир (необязательно) <input id="address" maxlength="250" placeholder="Например, Москва, Тверская улица, 1"></label>
+<div class="location-tools"><button type="button" id="find-address">Найти координаты по адресу</button><p class="muted fine" id="address-status" role="status">Адрес поможет заменить неточную геолокацию компьютера.</p></div>
+<label>Координаты <input id="coordinates" type="text" placeholder="55.755800, 37.617600" autocomplete="off" required></label>
+<div><button type="button" id="locate">Определить местоположение</button><p class="muted fine" id="geo-source">Координаты берутся из фотографии или уточняются перед фиксацией.</p></div>
+<section class="panel location-picker" aria-labelledby="report-map-title">
+<div class="section-head"><div><h3 id="report-map-title">Укажите место на карте</h3><p class="muted fine">Кликните по нужному месту или перетащите метку. Координаты обновятся автоматически.</p></div><span class="chip pending" id="report-map-state">Ожидает точки</span></div>
+<div id="report-map" class="report-map" role="application" aria-label="Карта места дефекта"></div>
+<p class="muted fine" id="report-map-status" role="status">Карта загрузится после открытия формы.</p>
+</section>
+<label class="confirm"><input type="checkbox" id="confirmed" required>Подтверждаю, что координаты соответствуют месту дефекта</label>
+<p class="muted fine">Фото, адрес и координаты будут видны посетителям реестра.</p>
+<label class="confirm"><input type="checkbox" id="public-author">Показать мой логин публично</label>
+<section class="panel" aria-labelledby="route-title"><h3 id="route-title">Предварительная маршрутизация</h3><p class="muted" id="route"></p></section>
+<div class="actions"><button class="primary" id="save">Зафиксировать</button></div>
+<p class="status" id="capture-status" role="status"></p>
+</form>
+</div></dialog>
+<dialog id="account-dialog" aria-labelledby="account-title"><h2 id="account-title">Вход / регистрация</h2>
+<div class="actions" id="auth-tabs"><button type="button" id="login-tab">Вход</button><button type="button" id="register-tab">Регистрация</button></div>
+<form id="profile-form" class="form">
+<label>Логин <input id="author" maxlength="40" autocomplete="username" required></label>
+<label>Пароль <input id="password" type="password" maxlength="128" autocomplete="current-password" required></label>
+<label id="repeat-label" hidden>Повторите пароль <input id="password-repeat" type="password" maxlength="128" autocomplete="new-password"></label>
+<button class="primary" id="auth-submit">Войти</button>
+</form>
+<section id="oauth-options" class="oauth-options" hidden aria-label="Вход через внешний сервис">
+<p class="oauth-divider"><span>или войти через</span></p>
+<div class="oauth-grid">
+<a id="google-login" class="oauth-button google" href="/auth/google"><span class="oauth-mark">G</span>Google</a>
+<a id="yandex-login" class="oauth-button yandex" href="/auth/yandex"><span class="oauth-mark">Я</span>Яндекс</a>
+</div>
+<p class="muted fine">Сервис передаст сайту только подтверждённый профиль. Пароль внешнего аккаунта здесь не вводится.</p>
+</section>
+<section id="cabinet" hidden>
+<h3>Мои обращения</h3><ul id="my-reports" class="cabinet-list"></ul>
+<h3>Уведомления <span id="cabinet-unread"></span></h3><ul id="my-notices" class="cabinet-list"></ul>
+</section>
+<section id="admin-panel" class="admin-panel" hidden>
+<div class="admin-heading"><div><p class="eyebrow">Панель управления</p><h3>Рабочее пространство</h3></div><span class="admin-badge" id="admin-role">ADMIN</span></div>
+<div class="admin-stats"><div><strong id="admin-users">—</strong><span>Пользователей</span></div><div><strong id="admin-reports">—</strong><span>Обращений</span></div><div><strong id="admin-open">—</strong><span>Открытых</span></div><div><strong id="admin-late">—</strong><span>Просрочено</span></div><div><strong id="admin-pending">—</strong><span>На проверке</span></div><div><strong id="admin-rejected">—</strong><span>Отклонено</span></div></div>
+<div id="admin-analytics" class="admin-analytics"></div>
+<p id="admin-ai-status" class="muted fine"></p>
+<div class="admin-toolbar"><h4>Последние обращения</h4><button type="button" id="admin-refresh">Обновить</button></div>
+<div id="admin-records" class="admin-records"></div>
+<div class="admin-toolbar"><h4>Роли пользователей</h4></div>
+<div id="admin-users-list" class="admin-users-list"></div>
+</section>
+<button id="sign-out" type="button" hidden>Выйти</button>
+<p id="auth-status" class="status" role="status"></p>
+<form method="dialog"><button>Закрыть</button></form></dialog>
+<dialog id="report-dialog" aria-labelledby="report-title"><div class="section-head"><h2 id="report-title"></h2><form method="dialog"><button>Закрыть</button></form></div><div id="report-body"></div></dialog>
+<script src="districts.js" defer></script>
+<script src="problem-types.js" defer></script>
+<script src="app.js?v=9" defer></script>
+</body>
+</html>
